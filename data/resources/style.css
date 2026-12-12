@@ -16,17 +16,6 @@
   font-style: italic;
 }
 
-/* The bundled refresh icon's loop is centred at (7.5, 8.5), half a pixel off the icon's
-   centre, so it turns about that point to keep the loop from wobbling. */
-@keyframes owlet-spin {
-  from { -gtk-icon-transform: translate(-0.5px, 0.5px) rotate(0deg) translate(0.5px, -0.5px); }
-  to { -gtk-icon-transform: translate(-0.5px, 0.5px) rotate(360deg) translate(0.5px, -0.5px); }
-}
-
-.owlet-spinning image {
-  animation: owlet-spin 1s linear infinite;
-}
-
 .owlet-offline-badge {
   color: var(--orange-4);
   font-size: 10px;

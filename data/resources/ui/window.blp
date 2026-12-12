@@ -181,8 +181,24 @@ template $OwletWindow: Adw.ApplicationWindow {
                 ]
 
                 child: Overlay {
-                  child: Image {
-                    icon-name: "owlet-refresh-symbolic";
+                  child: Stack refresh_stack {
+                    StackPage {
+                      name: "idle";
+
+                      child: Image {
+                        icon-name: "owlet-refresh-symbolic";
+                      };
+                    }
+
+                    StackPage {
+                      name: "busy";
+
+                      // Centred so it keeps its 16 px natural size; filling the button it grows larger than the icon.
+                      child: Adw.Spinner {
+                        halign: center;
+                        valign: center;
+                      };
+                    }
                   };
 
                   [overlay]

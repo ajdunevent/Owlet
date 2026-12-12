@@ -36,6 +36,8 @@ mod imp {
         #[template_child]
         pub refresh_button: TemplateChild<gtk::Button>,
         #[template_child]
+        pub refresh_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
         pub title_stack: TemplateChild<gtk::Stack>,
         #[template_child]
         pub page_title: TemplateChild<adw::WindowTitle>,
@@ -80,6 +82,7 @@ mod imp {
                 household_button: Default::default(),
                 nav_list: Default::default(),
                 refresh_button: Default::default(),
+                refresh_stack: Default::default(),
                 title_stack: Default::default(),
                 page_title: Default::default(),
                 list_switcher: Default::default(),
@@ -237,12 +240,10 @@ impl Window {
             #[weak(rename_to = window)]
             self,
             move |store| {
-                let button = &window.imp().refresh_button;
-                if store.busy() {
-                    button.add_css_class("owlet-spinning");
-                } else {
-                    button.remove_css_class("owlet-spinning");
-                }
+                window
+                    .imp()
+                    .refresh_stack
+                    .set_visible_child_name(if store.busy() { "busy" } else { "idle" });
                 window.update_offline_badge();
                 window.update_last_refresh();
             }
