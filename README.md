@@ -53,9 +53,13 @@ The keyring and opening links use portals.
 
 ## Contributing
 
-Bug reports and ideas are welcome on the [issue tracker](https://dev.dunevent.net/aj/Owlet/issues). To build Owlet or work on it, see [DEVELOPING.md](DEVELOPING.md).
+Bug reports and ideas are welcome on the [issue tracker](https://dev.dunevent.net/aj/Owlet/issues). If you would like to support the work, [donations](https://dunevent.net/donate) are appreciated. To build Owlet or work on it, see [DEVELOPING.md](DEVELOPING.md).
 
 Owlet is an independent project and isn't affiliated with KitchenOwl.
+
+## AI Disclaimer
+
+This project has relied extensively on AI-assisted development, primarily Anthropic's Claude (various models), under human direction and manual testing.
 
 ## License
 
